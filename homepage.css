@@ -1,0 +1,90 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+nav{
+    background-color: #537b5f;
+}
+.zero h2{
+    color: #c7ef5b;
+    font-size: 30px;
+}
+.zero   a{
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 18px;
+}
+.first{
+    background-image: url("\\homepagesection1.jpg");
+    background-size: cover;
+    background-position: center;
+}
+h1{
+    color:#1a1a1a;
+    font-size: 50px;
+}
+#s1{
+    color:#e65100;
+}
+p{
+    color:#4a4a4a;
+}
+.first a{
+    color:#ff6f00;
+    display: inline-block;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  
+}
+.second{
+    margin-top: 30px;
+}
+.second p{
+    margin-left:20px;
+    padding-left:20px;
+}
+.second a{
+    color:#ff6f00;
+    display: inline-block;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+  
+}
+.second .content-box {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between; 
+    gap: 20px; 
+}
+
+.second span {
+    flex: 1; 
+}
+
+.second img {
+    max-width: 400px; 
+    width: 100%; 
+    max-height: 35vh; 
+    border-radius: 8px; 
+    object-fit: contain; 
+}
+.second b{
+    font-size: 24px;
+    color: #2d72ae;
+}
+nav{
+    height:10vh;
+}
+.first{
+    height:45vh;
+}
+.second{
+    height:45vh;
+}
+body{
+    overflow:hidden;
+    height:100vh;
+}

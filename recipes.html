@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RecipeGuide: step-by-step recipes from eight cuisines.">
+  <title>RecipeGuide | Recipes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root { --teal: #0d3b3a; --green: #174c3c; --amber: #f7b81e; --amber-dark: #e0a30f; --bg: #eef3f4; --ink: #1f2d2d; }
+    html { scroll-behavior: smooth; }
+    body { font-family: "Poppins", "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    section, .card { scroll-margin-top: 90px; }
+
+    /* Navbar */
+    .navbar { background: var(--teal); padding: .8rem 0; }
+    .navbar-brand { font-size: 1.5rem; color: #fff !important; }
+    .navbar-brand span { color: var(--amber); }
+    .navbar .nav-link { color: rgba(255,255,255,.85); font-weight: 500; margin-left: .6rem; }
+    .navbar .nav-link:hover, .navbar .nav-link.active { color: var(--amber); }
+    .dropdown-menu { border: 0; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.2); }
+    .dropdown-item:hover { background: #fff4d6; }
+
+    /* Hero */
+    .hero { background: linear-gradient(rgba(8,38,38,.82), rgba(8,38,38,.82)), url("images/hero.jpg") center / cover no-repeat, var(--teal); color: #fff; padding: 80px 0 60px; }
+    .hero-inner { max-width: 1100px; }
+    .tagline { font-size: .85rem; font-weight: 600; letter-spacing: .08em; margin-bottom: .8rem; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.15; }
+    .hero h1 span { color: var(--amber); }
+    .hero .lead { max-width: 560px; font-size: 1rem; opacity: .9; margin-bottom: 1.5rem; }
+    .search { max-width: 560px; position: relative; }
+    .search .input-group { border-radius: 50rem; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.3); }
+    .search .form-control { border: 0; padding-left: 1.4rem; font-size: 1rem; }
+    .search .form-control:focus { box-shadow: none; }
+    .btn-amber { background: var(--amber); border: 0; color: var(--ink); padding: 0 1.8rem; }
+    .btn-amber:hover { background: var(--amber-dark); color: var(--ink); }
+    #sugg { top: calc(100% + 6px); z-index: 20; text-align: left; border-radius: 12px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+    #sugg li { cursor: pointer; }
+    #msg { min-height: 1.6em; color: var(--amber); }
+    #chips .btn { border-color: rgba(255,255,255,.5); }
+    #chips .btn:hover { background: var(--amber); border-color: var(--amber); color: var(--ink); }
+
+    /* Recipe sections and cards */
+    .cuisine h2 { color: var(--green) !important; border-color: var(--amber) !important; font-weight: 700; }
+    .cuisine h2 .badge { background: var(--green) !important; }
+    .cuisine h3 { color: #5a7570 !important; }
+    .card { border: 0; border-radius: 14px; background: #fff; outline: 3px solid transparent; box-shadow: 0 2px 10px rgba(13,59,58,.1) !important; transition: box-shadow .3s, outline-color .3s; overflow: hidden; }
+    .card.hl { outline-color: var(--amber); box-shadow: 0 0 22px rgba(247,184,30,.85) !important; }
+    .head { cursor: pointer; height: 130px; }
+    .head:hover { background: #f1f7f6; }
+    .head img, .ph { width: 150px; height: 106px; object-fit: cover; border-radius: 14px; flex-shrink: 0; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
+    .head img { filter: saturate(1.15) contrast(1.04); transition: transform .3s; }
+    .head:hover img { transform: scale(1.05); }
+    .ph { background: linear-gradient(135deg, #d9efe9, #9fd0c4); display: flex; align-items: center; justify-content: center; font-size: 2rem; }
+    .details { display: none; line-height: 1.6; }
+    .card.open .details { display: block; }
+    .details h4 { color: var(--green) !important; }
+    .text-bg-warning { background-color: var(--amber) !important; color: var(--ink) !important; }
+
+    /* Footer */
+    .site-footer { background: var(--green); color: #fff; text-align: center; padding: 40px 16px 20px; }
+    .site-footer .brand { font-size: 1.6rem; font-weight: 700; }
+    .site-footer .brand span { color: var(--amber); }
+    .site-footer a { color: #fff; text-decoration: none; margin: 0 .6rem; font-weight: 500; }
+    .site-footer a:hover { color: var(--amber); }
+    .site-footer hr { border-color: rgba(255,255,255,.3); opacity: 1; margin: 1.5rem 0 1rem; }
+
+    @media (max-width: 480px) { .head { height: 104px; } .head img, .ph { width: 105px; height: 80px; } .hero { padding: 50px 0 40px; } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark sticky-top shadow">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#top">Recipe<span>Guide</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="simple.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="#top">Recipes</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+            <ul class="dropdown-menu dropdown-menu-end" id="cuisineMenu">
+              <li><a class="dropdown-item" href="#sec-indian">🍛 Indian</a></li>
+              <li><a class="dropdown-item" href="#sec-mexican">🌮 Mexican</a></li>
+              <li><a class="dropdown-item" href="#sec-italian">🍝 Italian</a></li>
+              <li><a class="dropdown-item" href="#sec-japanese">🍣 Japanese</a></li>
+              <li><a class="dropdown-item" href="#sec-thai">🍜 Thai</a></li>
+              <li><a class="dropdown-item" href="#sec-french">🥐 French</a></li>
+              <li><a class="dropdown-item" href="#sec-greek">🥙 Greek</a></li>
+              <li><a class="dropdown-item" href="#sec-chinese">🥟 Chinese</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="simple.html#about">About Us</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+    <p class="tagline">GOOD FOOD • HAPPY MOOD</p>
+    <h1 class="fw-bold">Cook the World,<br><span>One Dish at a Time.</span></h1>
+    <p class="lead">56 authentic recipes across 8 cuisines, with ingredients, timings and step-by-step methods.</p>
+    <div class="search">
+      <div class="input-group input-group-lg">
+        <input id="search" type="text" class="form-control" placeholder="Search for a dish, e.g. Biryani..." autocomplete="off" aria-label="Search dishes">
+        <button id="go" class="btn btn-amber fw-semibold">Search</button>
+      </div>
+      <ul id="sugg" class="list-group position-absolute w-100"></ul>
+    </div>
+    <p id="msg" class="fw-bold mt-3 mb-2"></p>
+    <div id="chips" class="d-flex flex-wrap gap-2 mt-2">
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-indian">🍛 Indian</a>
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-mexican">🌮 Mexican</a>
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-italian">🍝 Italian</a>
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-japanese">🍣 Japanese</a>
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-thai">🍜 Thai</a>
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-french">🥐 French</a>
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-greek">🥙 Greek</a>
+      <a class="btn btn-outline-light btn-sm rounded-pill" href="#sec-chinese">🥟 Chinese</a>
+    </div>
+  </div>
+  </header>
+
+  <main class="container py-4" id="app" style="max-width: 860px;">
+    <section class="cuisine" id="sec-indian">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🍛 Indian Cuisine <span class="badge text-bg-secondary fs-6 align-middle">14 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-paneer-butter-masala">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Paneer Butter Masala" src="images/paneer-butter-masala.jpg" data-wiki="Paneer tikka masala">
+            <span class="name flex-grow-1 fw-semibold fs-5">Paneer Butter Masala</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A rich, creamy North Indian curry of soft paneer in a spiced tomato gravy.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 30 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>250 g paneer, cubed</li>
+              <li>4 ripe tomatoes, chopped</li>
+              <li>1 large onion, chopped</li>
+              <li>10 cashews</li>
+              <li>2 tbsp butter</li>
+              <li>1 tsp ginger-garlic paste</li>
+              <li>1 tsp Kashmiri chilli powder</li>
+              <li>1 tsp garam masala</li>
+              <li>1 tsp kasuri methi</li>
+              <li>3 tbsp cream</li>
+              <li>Salt to taste</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Boil tomatoes, onion and cashews in 1 cup water for 10 minutes, cool and blend to a smooth puree.</li>
+              <li>Melt butter in a pan, add ginger-garlic paste and cook for 1 minute.</li>
+              <li>Pour in the puree, add chilli powder and salt, and simmer for 10 minutes.</li>
+              <li>Add paneer and 1/2 cup water; cook 5 minutes on low heat.</li>
+              <li>Stir in garam masala, crushed kasuri methi and cream. Serve hot with naan.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-butter-chicken">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Butter Chicken" src="images/butter-chicken.jpg" data-wiki="Butter chicken">
+            <span class="name flex-grow-1 fw-semibold fs-5">Butter Chicken</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Tender tandoori-style chicken in a velvety tomato-butter sauce.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 20 min + 2 hr marinating</span>
+              <span class="badge text-bg-warning">Cook: 35 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>600 g chicken</li>
+              <li>1/2 cup yogurt</li>
+              <li>2 tsp ginger-garlic paste</li>
+              <li>1 tsp chilli powder</li>
+              <li>4 tomatoes, pureed</li>
+              <li>3 tbsp butter</li>
+              <li>1 tsp garam masala</li>
+              <li>1 tsp kasuri methi</li>
+              <li>1/2 cup cream</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Marinate chicken with yogurt, half the paste, chilli and salt for 2 hours.</li>
+              <li>Pan-sear or grill chicken until lightly charred.</li>
+              <li>Melt butter, cook remaining paste, add tomato puree and simmer 15 minutes.</li>
+              <li>Add chicken, garam masala and 1/2 cup water; cook 10 minutes.</li>
+              <li>Finish with cream and crushed kasuri methi.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-palak-paneer">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Palak Paneer" src="images/palak-paneer.jpg" data-wiki="Palak paneer">
+            <span class="name flex-grow-1 fw-semibold fs-5">Palak Paneer</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Soft paneer cubes in a smooth, spiced spinach gravy.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 25 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>250 g paneer</li>
+              <li>500 g spinach</li>
+              <li>1 onion</li>
+              <li>2 tomatoes</li>
+              <li>3 garlic cloves</li>
+              <li>1 green chilli</li>
+              <li>1 tsp cumin seeds</li>
+              <li>1 tsp garam masala</li>
+              <li>2 tbsp oil</li>
+              <li>2 tbsp cream</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Blanch spinach 2 minutes, plunge in cold water and blend with chilli.</li>
+              <li>Fry cumin, garlic and chopped onion in oil until golden.</li>
+              <li>Add tomatoes and cook until soft.</li>
+              <li>Pour in spinach puree, salt and garam masala; simmer 8 minutes.</li>
+              <li>Add paneer and cream; heat 3 minutes.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chole-masala">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chole Masala" src="images/chole-masala.jpg" data-wiki="Chana masala">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chole Masala</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Spiced chickpea curry from Punjab, perfect with bhature or rice.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min + overnight soaking</span>
+              <span class="badge text-bg-warning">Cook: 40 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 1/2 cups chickpeas, soaked overnight</li>
+              <li>2 onions</li>
+              <li>3 tomatoes</li>
+              <li>1 tbsp ginger-garlic paste</li>
+              <li>2 tbsp chole masala</li>
+              <li>1 tsp turmeric</li>
+              <li>1 tsp cumin</li>
+              <li>3 tbsp oil</li>
+              <li>Coriander leaves</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Pressure cook chickpeas with salt for 6 whistles.</li>
+              <li>Fry cumin and onions until brown; add paste and cook 2 minutes.</li>
+              <li>Add tomatoes, turmeric and chole masala; cook until oil separates.</li>
+              <li>Add chickpeas with 1 cup of their water; simmer 15 minutes, mashing a few.</li>
+              <li>Garnish with coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-dal-tadka">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Dal Tadka" src="images/dal-tadka.jpg" data-wiki="Dal">
+            <span class="name flex-grow-1 fw-semibold fs-5">Dal Tadka</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Comforting yellow lentils finished with a sizzling spiced tempering.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 30 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup toor dal</li>
+              <li>1/2 tsp turmeric</li>
+              <li>1 tomato</li>
+              <li>1 tsp salt</li>
+              <li>2 tbsp ghee</li>
+              <li>1 tsp cumin seeds</li>
+              <li>3 garlic cloves, sliced</li>
+              <li>2 dried red chillies</li>
+              <li>Pinch of hing</li>
+              <li>Coriander leaves</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Pressure cook washed dal with turmeric, tomato, salt and 3 cups water for 4 whistles; mash lightly.</li>
+              <li>Adjust thickness with hot water and simmer 5 minutes.</li>
+              <li>Heat ghee, add cumin, garlic, chillies and hing until garlic browns.</li>
+              <li>Pour tadka over dal and garnish with coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-lamb-rogan-josh">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Lamb Rogan Josh" src="images/lamb-rogan-josh.jpg" data-wiki="Rogan josh">
+            <span class="name flex-grow-1 fw-semibold fs-5">Lamb Rogan Josh</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A Kashmiri lamb curry with deep red colour and aromatic spices.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 1 hr 15 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>700 g lamb</li>
+              <li>1 cup yogurt</li>
+              <li>2 tbsp Kashmiri chilli powder</li>
+              <li>1 tbsp fennel powder</li>
+              <li>1 tsp ginger powder</li>
+              <li>2 onions, sliced</li>
+              <li>4 tbsp mustard oil or oil</li>
+              <li>4 cardamom pods</li>
+              <li>1 cinnamon stick</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Whisk yogurt with chilli, fennel, ginger and salt; coat lamb.</li>
+              <li>Heat oil, fry cardamom and cinnamon, then onions until golden.</li>
+              <li>Add lamb with marinade and cook on high 10 minutes.</li>
+              <li>Add 1 cup water, cover and simmer 1 hour until tender.</li>
+              <li>Serve with rice.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-samosa">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Samosa" src="images/samosa.jpg" data-wiki="Samosa">
+            <span class="name flex-grow-1 fw-semibold fs-5">Samosa</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crisp pastry triangles filled with spiced potatoes and peas.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 30 min</span>
+              <span class="badge text-bg-warning">Cook: 25 min</span>
+              <span class="badge text-bg-warning">Serves: 6</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>2 cups flour</li>
+              <li>4 tbsp oil</li>
+              <li>1/2 tsp ajwain</li>
+              <li>4 potatoes, boiled</li>
+              <li>1/2 cup peas</li>
+              <li>1 tsp cumin</li>
+              <li>1 tsp coriander powder</li>
+              <li>1 tsp amchur</li>
+              <li>1 green chilli</li>
+              <li>Oil for frying</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Knead flour, oil, ajwain, salt and water into a stiff dough; rest 20 minutes.</li>
+              <li>Fry cumin, chilli, peas and spices 2 minutes; mix in mashed potatoes.</li>
+              <li>Roll dough into ovals, halve, form cones, fill and seal with water.</li>
+              <li>Fry on low-medium heat 12-15 minutes until golden.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chicken-tikka">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chicken Tikka" src="images/chicken-tikka.jpg" data-wiki="Chicken tikka">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chicken Tikka</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Smoky, yogurt-marinated chicken pieces grilled until charred.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min + 3 hr marinating</span>
+              <span class="badge text-bg-warning">Cook: 20 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>500 g boneless chicken</li>
+              <li>3/4 cup thick yogurt</li>
+              <li>2 tsp ginger-garlic paste</li>
+              <li>2 tsp chilli powder</li>
+              <li>1 tsp garam masala</li>
+              <li>1 tsp cumin powder</li>
+              <li>2 tbsp lemon juice</li>
+              <li>1 tbsp oil</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Mix all ingredients except chicken; coat chicken and marinate 3 hours.</li>
+              <li>Thread on skewers.</li>
+              <li>Grill at 220°C for 15-20 minutes, turning once and basting with oil.</li>
+              <li>Serve with onion rings, lemon and mint chutney.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-aloo-gobi">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Aloo Gobi" src="images/aloo-gobi.jpg" data-wiki="Aloo gobi">
+            <span class="name flex-grow-1 fw-semibold fs-5">Aloo Gobi</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A dry North Indian curry of potato and cauliflower.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 25 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cauliflower, in florets</li>
+              <li>3 potatoes, cubed</li>
+              <li>1 onion</li>
+              <li>2 tomatoes</li>
+              <li>1 tsp cumin seeds</li>
+              <li>1 tsp turmeric</li>
+              <li>1 tsp coriander powder</li>
+              <li>1 tsp garam masala</li>
+              <li>3 tbsp oil</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Heat oil, add cumin and onion; cook until golden.</li>
+              <li>Add tomatoes and spices; cook 3 minutes.</li>
+              <li>Add potatoes and cauliflower with salt and a splash of water.</li>
+              <li>Cover and cook on low 15-20 minutes until tender.</li>
+              <li>Sprinkle garam masala.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chicken-biryani">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chicken Biryani" src="images/chicken-biryani.jpg" data-wiki="Biryani">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chicken Biryani</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Fragrant layered rice and marinated chicken, slow-cooked 'dum' style until every grain carries the spices.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 40 min + 2 hr marinating</span>
+              <span class="badge text-bg-warning">Cook: 1 hr 10 min</span>
+              <span class="badge text-bg-warning">Serves: 5-6</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>750 g bone-in chicken pieces</li>
+              <li>2 1/2 cups (500 g) aged basmati rice</li>
+              <li>1 cup thick yogurt, whisked smooth</li>
+              <li>3 large onions, thinly sliced</li>
+              <li>2 tbsp ginger-garlic paste</li>
+              <li>2 tsp red chilli powder</li>
+              <li>1 tsp turmeric</li>
+              <li>2 tsp biryani masala</li>
+              <li>1/2 cup chopped mint</li>
+              <li>1/2 cup chopped coriander</li>
+              <li>4 green chillies, slit</li>
+              <li>1 lemon, juiced</li>
+              <li>1/4 cup ghee + 1/2 cup oil</li>
+              <li>4 cloves, 4 cardamom pods, 2 bay leaves, 1 cinnamon stick, 1 star anise</li>
+              <li>Pinch of saffron soaked in 1/3 cup warm milk</li>
+              <li>Salt (about 3 tbsp in total)</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Marinate: In a large bowl, mix the chicken with yogurt, ginger-garlic paste, chilli powder, turmeric, biryani masala, half the mint and coriander, green chillies, lemon juice and 1 tbsp salt. Massage for 2 minutes, cover and refrigerate for at least 2 hours (overnight gives better flavour).</li>
+              <li>Fry the onions (birista): Heat the oil and 2 tbsp ghee in a wide pan on medium heat. Fry the onions, stirring often, for 20-25 minutes until deep golden brown. Lift out onto paper towels; they turn crisp as they cool. Do not let them burn or they turn bitter.</li>
+              <li>Soak the rice: Wash the rice in 4-5 changes of water until the water runs almost clear. Soak in fresh water for 30 minutes, then drain.</li>
+              <li>Parboil the rice: Bring 3 litres of water to a boil with the whole spices and 2 tbsp salt (it should taste like the sea). Add the rice and boil 5-6 minutes until about 70% cooked: a grain should snap when pressed but still show a white core. Drain immediately and spread out so it stops cooking.</li>
+              <li>Build the base: Spread the marinated chicken, with all of its marinade, evenly over the bottom of a heavy-bottomed pot. Scatter half of the fried onions on top.</li>
+              <li>Layer: Spoon half the rice over the chicken and level it gently without pressing. Sprinkle the remaining mint, coriander and half of the remaining onions, then add the rest of the rice. Drizzle the saffron milk in streaks, then the remaining 2 tbsp ghee, and top with the last of the onions.</li>
+              <li>Seal: Cover with a tight lid. Seal the gap with a strip of kneaded dough or a layer of foil so no steam escapes.</li>
+              <li>Dum cook: Cook on high heat for 5 minutes until you hear steam building, then reduce to the lowest heat and cook for 35-40 minutes. Place a flat tawa under the pot to prevent scorching.</li>
+              <li>Rest and serve: Turn off the heat and leave the pot unopened for 10 minutes. Open, check that the chicken juices run clear, then gently mix from the sides downwards so the layers combine. Serve with raita.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-gulab-jamun">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Gulab Jamun" src="images/gulab-jamun.jpg" data-wiki="Gulab jamun">
+            <span class="name flex-grow-1 fw-semibold fs-5">Gulab Jamun</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Soft milk-solid dumplings fried golden and soaked in cardamom sugar syrup.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 25 min</span>
+              <span class="badge text-bg-warning">Serves: 6</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup milk powder</li>
+              <li>1/4 cup all-purpose flour</li>
+              <li>1/2 tsp baking powder</li>
+              <li>2 tbsp ghee</li>
+              <li>4 tbsp milk (approx.)</li>
+              <li>1 1/2 cups sugar</li>
+              <li>2 cups water</li>
+              <li>3 cardamom pods, crushed</li>
+              <li>Oil or ghee for frying</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Boil sugar, water and cardamom for 8 minutes until slightly sticky; keep warm.</li>
+              <li>Mix milk powder, flour, baking powder and ghee; add milk gradually to form a soft dough.</li>
+              <li>Roll into 12 smooth, crack-free balls.</li>
+              <li>Fry on very low heat, turning constantly, until deep golden brown.</li>
+              <li>Drop hot jamuns into warm syrup and soak for at least 1 hour.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-kheer">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Kheer" src="images/kheer.jpg" data-wiki="Kheer">
+            <span class="name flex-grow-1 fw-semibold fs-5">Kheer</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Creamy rice pudding flavoured with cardamom and nuts.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 5 min</span>
+              <span class="badge text-bg-warning">Cook: 45 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1/4 cup basmati rice</li>
+              <li>1 litre full-fat milk</li>
+              <li>1/3 cup sugar</li>
+              <li>3 cardamom pods, crushed</li>
+              <li>2 tbsp chopped almonds and pistachios</li>
+              <li>Few strands of saffron</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Wash and soak rice 20 minutes.</li>
+              <li>Boil milk, add rice and simmer on low, stirring often, for 35 minutes.</li>
+              <li>Add sugar, cardamom and saffron; cook 5 minutes.</li>
+              <li>Serve warm or chilled topped with nuts.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-gajar-halwa">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Gajar Halwa" src="images/gajar-halwa.jpg" data-wiki="Gajar ka halwa">
+            <span class="name flex-grow-1 fw-semibold fs-5">Gajar Halwa</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A winter classic of slow-cooked grated carrots in milk and ghee.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 50 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>500 g carrots, grated</li>
+              <li>500 ml milk</li>
+              <li>1/3 cup sugar</li>
+              <li>3 tbsp ghee</li>
+              <li>3 cardamom pods, crushed</li>
+              <li>2 tbsp chopped nuts and raisins</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Cook carrots with milk on medium heat, stirring, until the milk evaporates (about 35 minutes).</li>
+              <li>Add ghee and fry 5 minutes.</li>
+              <li>Stir in sugar and cardamom; cook until thick and glossy.</li>
+              <li>Garnish with nuts and raisins.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-besan-ladoo">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Besan Ladoo" src="images/besan-ladoo.jpg" data-wiki="Laddu">
+            <span class="name flex-grow-1 fw-semibold fs-5">Besan Ladoo</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Melt-in-the-mouth gram flour sweet balls roasted in ghee.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 20 min</span>
+              <span class="badge text-bg-warning">Serves: 10 ladoos</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup besan</li>
+              <li>1/2 cup ghee</li>
+              <li>1/2 cup powdered sugar</li>
+              <li>1/2 tsp cardamom powder</li>
+              <li>2 tbsp chopped nuts</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Roast besan in ghee on low heat for 15 minutes until fragrant and golden.</li>
+              <li>Cool for 10 minutes, then mix in sugar, cardamom and nuts.</li>
+              <li>Shape into balls while still warm.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <section class="cuisine" id="sec-mexican">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🌮 Mexican Cuisine <span class="badge text-bg-secondary fs-6 align-middle">6 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-chicken-tacos">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chicken Tacos" src="images/chicken-tacos.jpg" data-wiki="Taco">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chicken Tacos</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Spiced chicken in warm tortillas with fresh salsa and lime.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>400 g chicken breast, sliced</li>
+              <li>8 small corn tortillas</li>
+              <li>1 tsp cumin</li>
+              <li>1 tsp paprika</li>
+              <li>1 tsp chilli powder</li>
+              <li>2 tbsp oil</li>
+              <li>2 tomatoes, diced</li>
+              <li>1 onion, diced</li>
+              <li>Handful coriander</li>
+              <li>2 limes</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Toss chicken with cumin, paprika, chilli powder, salt and juice of 1 lime.</li>
+              <li>Cook in hot oil for 6-8 minutes until browned and cooked through.</li>
+              <li>Mix tomatoes, half the onion, coriander, lime juice and salt for salsa.</li>
+              <li>Warm tortillas on a dry pan for 30 seconds per side.</li>
+              <li>Fill with chicken, salsa and remaining onion.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-guacamole">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Guacamole" src="images/guacamole.jpg" data-wiki="Guacamole">
+            <span class="name flex-grow-1 fw-semibold fs-5">Guacamole</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A fresh avocado dip, perfect with tortilla chips.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 0 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>3 ripe avocados</li>
+              <li>1 small onion, finely chopped</li>
+              <li>1 tomato, diced</li>
+              <li>1 green chilli, minced</li>
+              <li>2 tbsp chopped coriander</li>
+              <li>Juice of 1 lime</li>
+              <li>1/2 tsp salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Halve avocados, remove stones and scoop flesh into a bowl.</li>
+              <li>Mash roughly with a fork, keeping it a little chunky.</li>
+              <li>Fold in onion, tomato, chilli, coriander, lime juice and salt.</li>
+              <li>Taste, adjust and serve immediately.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-cheese-bean-quesadilla">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Cheese &amp; Bean Quesadilla" src="images/cheese-bean-quesadilla.jpg" data-wiki="Quesadilla">
+            <span class="name flex-grow-1 fw-semibold fs-5">Cheese &amp; Bean Quesadilla</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crisp tortillas filled with melted cheese, beans and peppers.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 10 min</span>
+              <span class="badge text-bg-warning">Serves: 2</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>4 flour tortillas</li>
+              <li>1 cup grated cheddar or Oaxaca cheese</li>
+              <li>1/2 cup cooked black beans</li>
+              <li>1/2 red pepper, diced</li>
+              <li>1 tsp cumin</li>
+              <li>1 tbsp butter</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Mix beans, pepper and cumin.</li>
+              <li>Sprinkle cheese and filling over half of each tortilla and fold.</li>
+              <li>Cook in buttered pan 2-3 minutes per side until golden and melted.</li>
+              <li>Cut into wedges and serve with salsa.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-black-bean-burrito">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Black Bean Burrito" src="images/black-bean-burrito.jpg" data-wiki="Burrito">
+            <span class="name flex-grow-1 fw-semibold fs-5">Black Bean Burrito</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A hearty wrap of spiced black beans, cilantro-lime rice and melted cheese, crisped in a pan.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 20 min</span>
+              <span class="badge text-bg-warning">Cook: 30 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>4 large (25 cm) flour tortillas</li>
+              <li>1 cup long-grain rice</li>
+              <li>2 cups water</li>
+              <li>1 can (400 g) black beans, drained and rinsed</li>
+              <li>1 onion, finely diced</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 red pepper, diced</li>
+              <li>1 tsp ground cumin</li>
+              <li>1 tsp smoked paprika</li>
+              <li>1/2 tsp chilli powder</li>
+              <li>1 cup grated Monterey Jack or cheddar</li>
+              <li>1 lime</li>
+              <li>1/2 cup chopped coriander</li>
+              <li>3 tbsp oil</li>
+              <li>Salt</li>
+              <li>Salsa and sour cream to serve</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Rice: Rinse the rice until the water runs clear. Heat 1 tbsp oil in a saucepan and toast the rice for 2 minutes, stirring. Add 2 cups water and 1/2 tsp salt, bring to a boil, cover and cook on the lowest heat for 15 minutes. Leave covered for 10 minutes, then fluff and stir in half the lime juice and the coriander.</li>
+              <li>Soften the vegetables: Heat 2 tbsp oil in a large pan on medium heat. Cook the onion for 5 minutes until soft and translucent, add the pepper for 3 minutes, then the garlic for 30 seconds.</li>
+              <li>Toast the spices: Stir in the cumin, paprika and chilli powder and cook 30 seconds until fragrant.</li>
+              <li>Cook the beans: Add the beans and 1/4 cup water. Simmer 8 minutes, lightly mashing about a third of the beans with the back of a spoon. The mixture should be thick, not soupy. Season with salt and the remaining lime juice.</li>
+              <li>Warm the tortillas: Heat each in a dry pan for 20 seconds per side so they bend without cracking.</li>
+              <li>Assemble: Lay a tortilla flat. Spoon a quarter of the rice, then the beans, in a strip across the lower centre, leaving a 5 cm border. Top with cheese and salsa.</li>
+              <li>Fold: Fold the bottom edge over the filling and tuck it in tightly, fold in both sides, then roll away from you into a firm cylinder.</li>
+              <li>Crisp: Place seam-side down in a lightly oiled pan on medium heat. Cook 2 minutes per side until golden. Halve diagonally and serve with sour cream.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-churros">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Churros" src="images/churros.jpg" data-wiki="Churro">
+            <span class="name flex-grow-1 fw-semibold fs-5">Churros</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crisp fried dough sticks rolled in cinnamon sugar.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 20 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup water</li>
+              <li>2 tbsp sugar</li>
+              <li>1/2 tsp salt</li>
+              <li>2 tbsp oil</li>
+              <li>1 cup flour</li>
+              <li>Oil for frying</li>
+              <li>1/2 cup sugar + 1 tsp cinnamon for coating</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Boil water, sugar, salt and oil, then remove from heat.</li>
+              <li>Stir in flour until a thick dough forms.</li>
+              <li>Pipe 10 cm strips with a star nozzle into oil heated to 180°C.</li>
+              <li>Fry 2-3 minutes until golden; drain on paper towels.</li>
+              <li>Roll in cinnamon sugar and serve warm.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-arroz-con-leche">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Arroz con Leche" src="images/arroz-con-leche.jpg" data-wiki="Rice pudding">
+            <span class="name flex-grow-1 fw-semibold fs-5">Arroz con Leche</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Cinnamon-scented Mexican rice pudding.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 5 min</span>
+              <span class="badge text-bg-warning">Cook: 35 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1/2 cup rice</li>
+              <li>2 cups water</li>
+              <li>1 cinnamon stick</li>
+              <li>3 cups milk</li>
+              <li>1/2 cup sugar</li>
+              <li>1 tsp vanilla</li>
+              <li>Ground cinnamon</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Boil rice with water and cinnamon stick for 15 minutes until water is absorbed.</li>
+              <li>Add milk and sugar; simmer 20 minutes, stirring.</li>
+              <li>Stir in vanilla, remove cinnamon stick and dust with cinnamon.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <section class="cuisine" id="sec-italian">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🍝 Italian Cuisine <span class="badge text-bg-secondary fs-6 align-middle">6 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-margherita-pizza">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Margherita Pizza" src="images/margherita-pizza.jpg" data-wiki="Pizza Margherita">
+            <span class="name flex-grow-1 fw-semibold fs-5">Margherita Pizza</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>The classic Neapolitan pizza with tomato, mozzarella and basil.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 20 min + 1 hr rising</span>
+              <span class="badge text-bg-warning">Cook: 12 min</span>
+              <span class="badge text-bg-warning">Serves: 2</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>250 g flour</li>
+              <li>1 tsp yeast</li>
+              <li>1/2 tsp sugar</li>
+              <li>1/2 tsp salt</li>
+              <li>150 ml warm water</li>
+              <li>1 tbsp olive oil</li>
+              <li>1/2 cup tomato passata</li>
+              <li>150 g mozzarella</li>
+              <li>Fresh basil leaves</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Mix yeast, sugar and warm water; rest 5 minutes. Combine with flour, salt and oil and knead 8 minutes.</li>
+              <li>Cover and let rise 1 hour.</li>
+              <li>Preheat oven to 250°C with a tray inside.</li>
+              <li>Stretch dough into a 30 cm round, spread passata, top with torn mozzarella.</li>
+              <li>Bake 10-12 minutes until the crust is blistered; add basil and olive oil.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-mushroom-risotto">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Mushroom Risotto" src="images/mushroom-risotto.jpg" data-wiki="Risotto">
+            <span class="name flex-grow-1 fw-semibold fs-5">Mushroom Risotto</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Creamy Arborio rice slowly cooked with mushrooms and Parmesan.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 30 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup Arborio rice</li>
+              <li>250 g mushrooms</li>
+              <li>1 small onion</li>
+              <li>3 cups hot vegetable stock</li>
+              <li>1/4 cup white wine</li>
+              <li>2 tbsp butter</li>
+              <li>1/3 cup Parmesan</li>
+              <li>1 tbsp olive oil</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Sauté mushrooms in oil until browned; set aside.</li>
+              <li>Cook onion in butter, add rice and toast 1 minute; pour in wine.</li>
+              <li>Add stock a ladle at a time, stirring, for 20 minutes.</li>
+              <li>Fold in mushrooms, remaining butter and Parmesan.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chicken-parmigiana">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chicken Parmigiana" src="images/chicken-parmigiana.jpg" data-wiki="Chicken parmigiana">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chicken Parmigiana</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Breaded chicken topped with tomato sauce and melted mozzarella.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 20 min</span>
+              <span class="badge text-bg-warning">Cook: 30 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>4 chicken breast cutlets</li>
+              <li>1 cup breadcrumbs</li>
+              <li>1/2 cup flour</li>
+              <li>2 eggs</li>
+              <li>1 1/2 cups tomato sauce</li>
+              <li>150 g mozzarella</li>
+              <li>1/4 cup Parmesan</li>
+              <li>Oil for frying</li>
+              <li>Basil</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Coat cutlets in flour, egg, then breadcrumbs.</li>
+              <li>Fry 3 minutes per side until golden.</li>
+              <li>Place in a dish, top with sauce, mozzarella and Parmesan.</li>
+              <li>Bake at 200°C for 15 minutes; add basil.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-spaghetti-carbonara">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Spaghetti Carbonara" src="images/spaghetti-carbonara.jpg" data-wiki="Carbonara">
+            <span class="name flex-grow-1 fw-semibold fs-5">Spaghetti Carbonara</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>The true Roman recipe: eggs, Pecorino Romano, cured pork and black pepper. No cream, ever.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 20 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>300 g spaghetti</li>
+              <li>150 g guanciale or pancetta, cut into 1 cm strips</li>
+              <li>3 whole eggs + 3 yolks, at room temperature</li>
+              <li>75 g Pecorino Romano, finely grated, plus extra to serve</li>
+              <li>2 tsp freshly cracked black pepper</li>
+              <li>About 3 litres water and 1 tbsp salt for the pasta</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Bring 3 litres of water to a rolling boil. Add the salt only once boiling; the water should taste lightly of the sea.</li>
+              <li>Render the pork: Put the guanciale in a large, cold frying pan, then heat on medium-low for 8-10 minutes. Let the fat melt slowly until the pieces are golden and crisp. Turn off the heat and leave everything in the pan, including the fat.</li>
+              <li>Make the egg paste: In a bowl, whisk the eggs, yolks, Pecorino and pepper until it forms a thick, creamy paste like custard. Loosen with 1 tbsp of cold water only if it feels stiff.</li>
+              <li>Cook the pasta: Boil the spaghetti for 1 minute less than the packet time so it finishes in the sauce. Before draining, scoop out 1 cup of the starchy water.</li>
+              <li>Combine: Add the drained pasta to the pan with the pork, off the heat, and toss for 30 seconds to coat it in the fat. Wait about 1 minute so the pan is warm, not hot; a hot pan will scramble the eggs.</li>
+              <li>Emulsify: Pour in the egg paste and toss vigorously with tongs. Add pasta water 2 tbsp at a time until the sauce turns glossy and clings to every strand (usually 1/4-1/2 cup).</li>
+              <li>Serve at once in warm bowls with extra Pecorino and pepper; the sauce thickens quickly as it cools.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-tiramisu">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Tiramisu" src="images/tiramisu.jpg" data-wiki="Tiramisu">
+            <span class="name flex-grow-1 fw-semibold fs-5">Tiramisu</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Coffee-soaked ladyfingers layered with mascarpone cream.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 25 min + 6 hr chilling</span>
+              <span class="badge text-bg-warning">Cook: 0 min</span>
+              <span class="badge text-bg-warning">Serves: 6</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>250 g mascarpone</li>
+              <li>3 eggs, separated</li>
+              <li>60 g sugar</li>
+              <li>200 g ladyfinger biscuits</li>
+              <li>1 cup strong espresso, cooled</li>
+              <li>2 tbsp cocoa powder</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Whisk yolks with sugar until pale; fold in mascarpone.</li>
+              <li>Whip whites to stiff peaks and gently fold into the cream.</li>
+              <li>Quickly dip ladyfingers in espresso and line a dish.</li>
+              <li>Spread half the cream, add another dipped layer, then the remaining cream.</li>
+              <li>Chill 6 hours and dust with cocoa before serving.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-panna-cotta">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Panna Cotta" src="images/panna-cotta.jpg" data-wiki="Panna cotta">
+            <span class="name flex-grow-1 fw-semibold fs-5">Panna Cotta</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A silky set cream dessert from Piedmont.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min + 4 hr chilling</span>
+              <span class="badge text-bg-warning">Cook: 5 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>2 cups cream</li>
+              <li>1/2 cup milk</li>
+              <li>1/3 cup sugar</li>
+              <li>2 tsp gelatin</li>
+              <li>1 tsp vanilla</li>
+              <li>Berry sauce to serve</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Bloom gelatin in 3 tbsp cold milk.</li>
+              <li>Heat cream, rest of milk and sugar until steaming; do not boil.</li>
+              <li>Stir in gelatin and vanilla until dissolved.</li>
+              <li>Pour into glasses and chill 4 hours; top with berry sauce.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <section class="cuisine" id="sec-japanese">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🍣 Japanese Cuisine <span class="badge text-bg-secondary fs-6 align-middle">6 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-vegetable-tempura">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Vegetable Tempura" src="images/vegetable-tempura.jpg" data-wiki="Tempura">
+            <span class="name flex-grow-1 fw-semibold fs-5">Vegetable Tempura</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Light, crisp battered vegetables served with dipping sauce.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 sweet potato, sliced</li>
+              <li>1 zucchini, sliced</li>
+              <li>1 cup broccoli florets</li>
+              <li>1/2 cup flour + extra for dusting</li>
+              <li>1/4 cup cornflour</li>
+              <li>3/4 cup ice-cold sparkling water</li>
+              <li>Oil for frying</li>
+              <li>Soy sauce for dipping</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Heat oil to 175°C.</li>
+              <li>Lightly mix flour, cornflour and cold water; leave some lumps.</li>
+              <li>Dust vegetables with flour, dip in batter.</li>
+              <li>Fry in small batches 2-3 minutes until pale golden.</li>
+              <li>Drain and serve right away with soy dipping sauce.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chicken-katsu">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chicken Katsu" src="images/chicken-katsu.jpg" data-wiki="Katsu">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chicken Katsu</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crispy panko-crusted chicken cutlet with tonkatsu sauce.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>3 chicken cutlets</li>
+              <li>1/2 cup flour</li>
+              <li>1 egg</li>
+              <li>1 cup panko</li>
+              <li>Oil for frying</li>
+              <li>Tonkatsu sauce</li>
+              <li>Shredded cabbage</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Season chicken with salt and pepper.</li>
+              <li>Dredge in flour, beaten egg and panko.</li>
+              <li>Fry at 170°C for 4 minutes per side until golden.</li>
+              <li>Slice and serve with cabbage, sauce and rice.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-kappa-maki-cucumber-rolls">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Kappa Maki (Cucumber Rolls)" src="images/kappa-maki-cucumber-rolls.jpg" data-wiki="Makizushi">
+            <span class="name flex-grow-1 fw-semibold fs-5">Kappa Maki (Cucumber Rolls)</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Simple vegetarian sushi rolls with cucumber and nori.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 30 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup sushi rice</li>
+              <li>1 1/4 cups water</li>
+              <li>2 tbsp rice vinegar</li>
+              <li>1 tbsp sugar</li>
+              <li>1/2 tsp salt</li>
+              <li>3 nori sheets</li>
+              <li>1 cucumber, in strips</li>
+              <li>Soy sauce and wasabi</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Cook washed rice with water; season with vinegar, sugar and salt and cool.</li>
+              <li>Lay nori on a mat, spread rice leaving 2 cm at the top.</li>
+              <li>Place cucumber across the rice and roll tightly.</li>
+              <li>Cut into 6-8 pieces with a wet knife.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chicken-teriyaki">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chicken Teriyaki" src="images/chicken-teriyaki.jpg" data-wiki="Teriyaki">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chicken Teriyaki</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crisp-skinned chicken glazed in a glossy, homemade sweet-savoury sauce.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 25 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>600 g boneless skin-on chicken thighs (about 4)</li>
+              <li>1/4 cup soy sauce</li>
+              <li>1/4 cup mirin</li>
+              <li>2 tbsp sake (or water)</li>
+              <li>1 1/2 tbsp sugar</li>
+              <li>1 tsp grated ginger</li>
+              <li>1 tbsp neutral oil</li>
+              <li>2 tsp cornflour mixed with 1 tbsp water (optional)</li>
+              <li>2 cups cooked Japanese rice</li>
+              <li>Sesame seeds and sliced spring onion</li>
+              <li>Steamed broccoli</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Prepare the chicken: Pat the thighs completely dry with paper towels, trim excess fat and prick the skin a few times with a fork. Dry skin is the secret to crispness.</li>
+              <li>Make the sauce: Stir the soy sauce, mirin, sake, sugar and ginger together until the sugar dissolves. Set aside.</li>
+              <li>Sear the skin: Heat the oil in a large non-stick pan on medium-high until shimmering. Lay the chicken skin-side down and press flat with a spatula for 10 seconds. Cook 6-7 minutes without moving until the skin is deep golden and crisp, then flip.</li>
+              <li>Cook through: Cook the other side for 4 minutes on medium heat. Tilt the pan and wipe out excess fat with a paper towel.</li>
+              <li>Glaze: Lower the heat to medium and pour in the sauce. Simmer 3-4 minutes, turning the chicken every minute, until the sauce reduces by about half and coats the chicken. If it stays thin, stir in the cornflour mixture and cook 30 seconds.</li>
+              <li>Rest and slice: Rest the chicken 3 minutes (it should reach 75°C inside), then slice across into 2 cm pieces.</li>
+              <li>Serve: Spoon rice into bowls, add the chicken and pour over the pan sauce. Finish with sesame seeds, spring onion and broccoli.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-dorayaki">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Dorayaki" src="images/dorayaki.jpg" data-wiki="Dorayaki">
+            <span class="name flex-grow-1 fw-semibold fs-5">Dorayaki</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Fluffy honey pancakes sandwiched with sweet red bean paste.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>2 eggs</li>
+              <li>1/3 cup sugar</li>
+              <li>1 tbsp honey</li>
+              <li>1/2 cup flour</li>
+              <li>1/2 tsp baking powder</li>
+              <li>3 tbsp water</li>
+              <li>Oil for the pan</li>
+              <li>1/2 cup sweet red bean paste</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Whisk eggs, sugar and honey until pale.</li>
+              <li>Sift in flour and baking powder; add water and rest 15 minutes.</li>
+              <li>Cook small 8 cm rounds on a lightly oiled low-heat pan until bubbles form, flip 1 minute.</li>
+              <li>Cool, then sandwich two pancakes with a spoon of bean paste.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-mitarashi-dango">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Mitarashi Dango" src="images/mitarashi-dango.jpg" data-wiki="Dango">
+            <span class="name flex-grow-1 fw-semibold fs-5">Mitarashi Dango</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Chewy rice dumplings glazed with sweet soy syrup.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup rice flour</li>
+              <li>1/2 cup warm water</li>
+              <li>3 tbsp soy sauce</li>
+              <li>4 tbsp sugar</li>
+              <li>1 tbsp cornflour</li>
+              <li>1/2 cup water for glaze</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Mix flour and warm water into a soft dough; roll 12 balls.</li>
+              <li>Boil until they float, 3 more minutes; chill in cold water and thread on skewers.</li>
+              <li>Simmer soy, sugar, cornflour and water until thick.</li>
+              <li>Brush glaze over dango.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <section class="cuisine" id="sec-thai">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🍜 Thai Cuisine <span class="badge text-bg-secondary fs-6 align-middle">6 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-green-curry-chicken">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Green Curry Chicken" src="images/green-curry-chicken.jpg" data-wiki="Green curry">
+            <span class="name flex-grow-1 fw-semibold fs-5">Green Curry Chicken</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A fragrant coconut curry with green chilli paste and Thai basil.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 20 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>400 g chicken, sliced</li>
+              <li>3 tbsp green curry paste</li>
+              <li>400 ml coconut milk</li>
+              <li>1 cup Thai eggplant or zucchini</li>
+              <li>1 tbsp fish sauce</li>
+              <li>1 tsp palm sugar</li>
+              <li>Thai basil leaves</li>
+              <li>1 tbsp oil</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Fry curry paste in oil for 2 minutes until fragrant.</li>
+              <li>Add half the coconut milk and cook until the oil separates.</li>
+              <li>Add chicken and cook 5 minutes.</li>
+              <li>Pour in remaining coconut milk, vegetables, fish sauce and sugar; simmer 10 minutes.</li>
+              <li>Add basil and serve with jasmine rice.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-tom-yum-goong">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Tom Yum Goong" src="images/tom-yum-goong.jpg" data-wiki="Tom yum">
+            <span class="name flex-grow-1 fw-semibold fs-5">Tom Yum Goong</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A hot-and-sour Thai soup with shrimp, lemongrass and lime.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>250 g shrimp</li>
+              <li>4 cups stock</li>
+              <li>2 lemongrass stalks</li>
+              <li>4 lime leaves</li>
+              <li>4 slices galangal</li>
+              <li>150 g mushrooms</li>
+              <li>2 tbsp fish sauce</li>
+              <li>3 tbsp lime juice</li>
+              <li>2 bird's eye chillies</li>
+              <li>Coriander</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Simmer stock with bruised lemongrass, lime leaves and galangal for 5 minutes.</li>
+              <li>Add mushrooms and chillies; cook 3 minutes.</li>
+              <li>Add shrimp for 3 minutes until pink.</li>
+              <li>Turn off heat; stir in fish sauce and lime juice; add coriander.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-vegetable-red-curry">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Vegetable Red Curry" src="images/vegetable-red-curry.jpg" data-wiki="Red curry">
+            <span class="name flex-grow-1 fw-semibold fs-5">Vegetable Red Curry</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Creamy coconut curry with red curry paste and vegetables.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 20 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>3 tbsp red curry paste</li>
+              <li>400 ml coconut milk</li>
+              <li>1 cup mixed vegetables</li>
+              <li>1 cup tofu cubes</li>
+              <li>1 tbsp soy sauce</li>
+              <li>1 tsp sugar</li>
+              <li>Thai basil</li>
+              <li>1 tbsp oil</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Fry paste in oil 2 minutes.</li>
+              <li>Add coconut milk and bring to a gentle simmer.</li>
+              <li>Add vegetables and tofu; cook 10 minutes.</li>
+              <li>Season with soy and sugar; add basil.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-pad-thai">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Pad Thai" src="images/pad-thai.jpg" data-wiki="Pad thai">
+            <span class="name flex-grow-1 fw-semibold fs-5">Pad Thai</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Thailand's famous stir-fried noodles with shrimp, tofu and a balanced tamarind sauce.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 25 min + 30 min soaking</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 2</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>150 g dried flat rice noodles (3 mm wide)</li>
+              <li>200 g raw shrimp, peeled</li>
+              <li>150 g firm tofu, cubed</li>
+              <li>2 eggs</li>
+              <li>2 garlic cloves, minced</li>
+              <li>1 shallot, sliced</li>
+              <li>1 1/2 cups bean sprouts</li>
+              <li>3 spring onions or garlic chives, in 4 cm pieces</li>
+              <li>3 tbsp tamarind paste</li>
+              <li>2 1/2 tbsp fish sauce</li>
+              <li>3 tbsp palm sugar</li>
+              <li>1 tsp chilli flakes</li>
+              <li>3 tbsp oil</li>
+              <li>1/4 cup crushed roasted peanuts</li>
+              <li>Lime wedges</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Soak the noodles in room-temperature water for 30-40 minutes until flexible but still firm in the centre. Drain well. Hot water would make them mushy in the wok.</li>
+              <li>Make the sauce: Simmer the tamarind, fish sauce and palm sugar in a small pan for 2 minutes until the sugar melts. Taste: it should be sour, salty and sweet in balance. Cool slightly.</li>
+              <li>Fry the tofu: Heat a wok on high until it just starts to smoke. Add 1 tbsp oil and fry the tofu for 3-4 minutes until golden on all sides. Remove.</li>
+              <li>Cook the shrimp: Add 1 more tbsp oil, then the garlic and shallot for 20 seconds. Add the shrimp and cook 1-2 minutes until just pink. Push everything to one side.</li>
+              <li>Scramble the eggs: Pour in the last tbsp oil, crack the eggs into the empty space and scramble for 30 seconds until just set.</li>
+              <li>Add noodles: Add the noodles and sauce and toss constantly with tongs for 2-3 minutes. If the pan looks dry, splash in 2 tbsp water. The noodles should turn chewy and absorb the sauce.</li>
+              <li>Finish: Return the tofu, add the spring onions and half the sprouts and toss 30 seconds only so they stay crunchy.</li>
+              <li>Serve topped with the remaining sprouts, peanuts and chilli flakes, with lime on the side. For the best texture, cook one or two portions at a time.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-mango-sticky-rice">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Mango Sticky Rice" src="images/mango-sticky-rice.jpg" data-wiki="Mango sticky rice">
+            <span class="name flex-grow-1 fw-semibold fs-5">Mango Sticky Rice</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Sweet coconut sticky rice served with ripe mango.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min + 3 hr soaking</span>
+              <span class="badge text-bg-warning">Cook: 25 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 cup glutinous rice</li>
+              <li>1 cup coconut milk</li>
+              <li>1/4 cup sugar</li>
+              <li>1/2 tsp salt</li>
+              <li>2 ripe mangoes, sliced</li>
+              <li>1 tbsp toasted sesame seeds</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Soak rice for 3 hours; drain.</li>
+              <li>Steam rice in a steamer for 25 minutes until tender.</li>
+              <li>Heat 3/4 cup coconut milk with sugar and salt until dissolved.</li>
+              <li>Mix into hot rice and rest 15 minutes.</li>
+              <li>Serve with mango, remaining coconut milk and sesame.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-banana-in-coconut-milk">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Banana in Coconut Milk" src="images/banana-in-coconut-milk.jpg" data-wiki="Kluai buat chi">
+            <span class="name flex-grow-1 fw-semibold fs-5">Banana in Coconut Milk</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A warm Thai dessert of sweet bananas simmered in coconut milk.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 5 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>3 firm bananas, sliced</li>
+              <li>1 cup coconut milk</li>
+              <li>1/2 cup water</li>
+              <li>3 tbsp sugar</li>
+              <li>Pinch of salt</li>
+              <li>Toasted sesame seeds</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Heat coconut milk, water, sugar and salt until dissolved.</li>
+              <li>Add bananas and simmer 8 minutes until tender.</li>
+              <li>Serve warm with sesame seeds.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <section class="cuisine" id="sec-french">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🥐 French Cuisine <span class="badge text-bg-secondary fs-6 align-middle">6 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-ratatouille">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Ratatouille" src="images/ratatouille.jpg" data-wiki="Ratatouille">
+            <span class="name flex-grow-1 fw-semibold fs-5">Ratatouille</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A rustic Provençal stew of slow-cooked summer vegetables.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 20 min</span>
+              <span class="badge text-bg-warning">Cook: 45 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 aubergine</li>
+              <li>2 zucchini</li>
+              <li>1 red pepper</li>
+              <li>1 yellow pepper</li>
+              <li>1 onion</li>
+              <li>4 tomatoes, chopped</li>
+              <li>3 garlic cloves</li>
+              <li>4 tbsp olive oil</li>
+              <li>1 tsp thyme</li>
+              <li>Fresh basil</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Cut all vegetables into 2 cm cubes.</li>
+              <li>Sauté onion and garlic in 2 tbsp oil for 5 minutes.</li>
+              <li>Cook aubergine, zucchini and peppers separately in remaining oil until lightly browned.</li>
+              <li>Combine everything with tomatoes and thyme, cover and simmer 30 minutes.</li>
+              <li>Season, add basil and serve warm.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-quiche-lorraine">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Quiche Lorraine" src="images/quiche-lorraine.jpg" data-wiki="Quiche Lorraine">
+            <span class="name flex-grow-1 fw-semibold fs-5">Quiche Lorraine</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Savoury egg and bacon tart in buttery pastry.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 25 min</span>
+              <span class="badge text-bg-warning">Cook: 45 min</span>
+              <span class="badge text-bg-warning">Serves: 6</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 shortcrust pastry case</li>
+              <li>150 g bacon, diced</li>
+              <li>3 eggs</li>
+              <li>1 cup cream</li>
+              <li>1/2 cup milk</li>
+              <li>1 cup grated Gruyère</li>
+              <li>Pinch of nutmeg</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Blind-bake pastry at 190°C for 12 minutes.</li>
+              <li>Fry bacon until crisp and scatter over base with cheese.</li>
+              <li>Whisk eggs, cream, milk, nutmeg, salt and pepper; pour in.</li>
+              <li>Bake 30 minutes until golden and set.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-gratin-dauphinois">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Gratin Dauphinois" src="images/gratin-dauphinois.jpg" data-wiki="Gratin dauphinois">
+            <span class="name flex-grow-1 fw-semibold fs-5">Gratin Dauphinois</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Thinly sliced potatoes baked in garlic cream.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 1 hr</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>800 g potatoes, thinly sliced</li>
+              <li>1 1/2 cups cream</li>
+              <li>1/2 cup milk</li>
+              <li>2 garlic cloves</li>
+              <li>Nutmeg</li>
+              <li>1 tbsp butter</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Rub dish with garlic and butter.</li>
+              <li>Simmer potatoes in cream, milk, nutmeg and salt for 8 minutes.</li>
+              <li>Pour into the dish and level.</li>
+              <li>Bake at 170°C for 50 minutes until golden.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-coq-au-vin">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Coq au Vin" src="images/coq-au-vin.jpg" data-wiki="Coq au vin">
+            <span class="name flex-grow-1 fw-semibold fs-5">Coq au Vin</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A Burgundy classic: chicken slowly braised in red wine with bacon, mushrooms and pearl onions.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 30 min</span>
+              <span class="badge text-bg-warning">Cook: 1 hr 30 min</span>
+              <span class="badge text-bg-warning">Serves: 5</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1.5 kg bone-in chicken pieces (thighs and drumsticks)</li>
+              <li>150 g thick-cut bacon, cut into strips</li>
+              <li>250 g button mushrooms, halved</li>
+              <li>12 pearl onions, peeled</li>
+              <li>2 carrots, sliced</li>
+              <li>4 garlic cloves, crushed</li>
+              <li>750 ml dry red wine (Pinot Noir or Burgundy)</li>
+              <li>2 tbsp tomato paste</li>
+              <li>2 tbsp flour</li>
+              <li>500 ml chicken stock</li>
+              <li>2 tbsp butter</li>
+              <li>2 tbsp oil</li>
+              <li>3 thyme sprigs and 2 bay leaves</li>
+              <li>Chopped parsley</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Season and dry: Pat the chicken dry and season well with salt and pepper.</li>
+              <li>Render the bacon: In a large Dutch oven, fry the bacon in the oil for 6 minutes until crisp. Lift it out and leave the fat in the pot.</li>
+              <li>Brown the chicken: Working in batches, brown the chicken skin-side down for 5 minutes, then turn for 3 minutes. Remove to a plate. Do not crowd the pot or the chicken will steam.</li>
+              <li>Build the base: In the same fat, cook the onions and carrots for 6 minutes, then add the garlic for 1 minute and the tomato paste for 1 minute. Sprinkle in the flour and stir for 1 minute.</li>
+              <li>Deglaze: Pour in the wine and scrape up the browned bits from the bottom. Boil for 5 minutes until reduced by about a third.</li>
+              <li>Braise: Add the stock, thyme and bay leaves, then return the chicken and bacon. Bring to a gentle simmer, cover partly and cook on low heat (or in a 160°C oven) for 60 minutes until the meat is tender.</li>
+              <li>Mushrooms: In a separate pan, fry the mushrooms in the butter for 8 minutes until browned. Add them to the pot for the last 15 minutes.</li>
+              <li>Finish: Skim off surface fat. The sauce should coat the back of a spoon; if thin, simmer uncovered for a few minutes. Adjust the salt, remove the herb stalks and bay leaves, and scatter with parsley. Serve with mashed potatoes.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-cr-me-br-l-e">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Crème Brûlée" src="images/cr-me-br-l-e.jpg" data-wiki="Crème brûlée">
+            <span class="name flex-grow-1 fw-semibold fs-5">Crème Brûlée</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Silky vanilla custard under a crackling caramelised sugar top.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min + 4 hr chilling</span>
+              <span class="badge text-bg-warning">Cook: 40 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>500 ml double cream</li>
+              <li>1 vanilla pod</li>
+              <li>5 egg yolks</li>
+              <li>80 g sugar</li>
+              <li>4 tbsp sugar for topping</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Heat oven to 150°C. Warm cream with split vanilla pod.</li>
+              <li>Whisk yolks and sugar, then slowly pour in the warm cream.</li>
+              <li>Strain into four ramekins in a tray of hot water.</li>
+              <li>Bake 35-40 minutes until just set with a slight wobble; chill 4 hours.</li>
+              <li>Sprinkle sugar on top and caramelise with a torch or hot grill.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chocolate-mousse">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chocolate Mousse" src="images/chocolate-mousse.jpg" data-wiki="Chocolate mousse">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chocolate Mousse</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Light, airy dark chocolate dessert.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 20 min + 3 hr chilling</span>
+              <span class="badge text-bg-warning">Cook: 5 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>150 g dark chocolate</li>
+              <li>3 eggs, separated</li>
+              <li>2 tbsp sugar</li>
+              <li>1 tbsp butter</li>
+              <li>Pinch of salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Melt chocolate with butter; cool slightly and stir in yolks.</li>
+              <li>Whip whites with salt to soft peaks, add sugar and whip to stiff peaks.</li>
+              <li>Fold whites into chocolate in three additions.</li>
+              <li>Spoon into glasses and chill 3 hours.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <section class="cuisine" id="sec-greek">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🥙 Greek Cuisine <span class="badge text-bg-secondary fs-6 align-middle">6 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-greek-salad">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Greek Salad" src="images/greek-salad.jpg" data-wiki="Greek salad">
+            <span class="name flex-grow-1 fw-semibold fs-5">Greek Salad</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A fresh village salad (horiatiki) with feta and olives.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 10 min</span>
+              <span class="badge text-bg-warning">Cook: 0 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>3 tomatoes, wedged</li>
+              <li>1 cucumber, sliced</li>
+              <li>1 red onion, sliced</li>
+              <li>1/2 cup Kalamata olives</li>
+              <li>150 g feta block</li>
+              <li>3 tbsp olive oil</li>
+              <li>1 tbsp red wine vinegar</li>
+              <li>1 tsp dried oregano</li>
+              <li>Salt</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Place tomatoes, cucumber, onion and olives in a bowl.</li>
+              <li>Drizzle with oil, vinegar and salt, then toss gently.</li>
+              <li>Top with the whole slab of feta and sprinkle with oregano.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-chicken-souvlaki">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Chicken Souvlaki" src="images/chicken-souvlaki.jpg" data-wiki="Souvlaki">
+            <span class="name flex-grow-1 fw-semibold fs-5">Chicken Souvlaki</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Marinated chicken skewers grilled and served with tzatziki.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min + 2 hr marinating</span>
+              <span class="badge text-bg-warning">Cook: 12 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>600 g chicken, cubed</li>
+              <li>3 tbsp olive oil</li>
+              <li>Juice of 1 lemon</li>
+              <li>3 garlic cloves, minced</li>
+              <li>1 tsp oregano</li>
+              <li>1 cup yogurt</li>
+              <li>1/2 cucumber, grated</li>
+              <li>Pita bread</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Marinate chicken with oil, lemon, half the garlic, oregano and salt for 2 hours.</li>
+              <li>Thread onto skewers.</li>
+              <li>Grill or pan-cook 10-12 minutes, turning often.</li>
+              <li>Mix yogurt, squeezed cucumber, remaining garlic and salt for tzatziki.</li>
+              <li>Serve in warm pita with tzatziki.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-spanakopita">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Spanakopita" src="images/spanakopita.jpg" data-wiki="Spanakopita">
+            <span class="name flex-grow-1 fw-semibold fs-5">Spanakopita</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Flaky filo pie filled with spinach and feta.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 25 min</span>
+              <span class="badge text-bg-warning">Cook: 45 min</span>
+              <span class="badge text-bg-warning">Serves: 6</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>500 g spinach</li>
+              <li>200 g feta</li>
+              <li>1 onion</li>
+              <li>3 spring onions</li>
+              <li>2 eggs</li>
+              <li>2 tbsp dill</li>
+              <li>1/2 cup olive oil</li>
+              <li>10 filo sheets</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Sauté onions in 2 tbsp oil, add spinach until wilted; squeeze dry.</li>
+              <li>Mix with feta, eggs, dill and pepper.</li>
+              <li>Layer 5 oiled filo sheets in a dish, add filling.</li>
+              <li>Top with 5 oiled sheets; score and bake at 180°C for 40 minutes.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-moussaka">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Moussaka" src="images/moussaka.jpg" data-wiki="Moussaka">
+            <span class="name flex-grow-1 fw-semibold fs-5">Moussaka</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Layers of roasted aubergine, cinnamon-spiced lamb sauce and a golden béchamel topping.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 45 min + 30 min salting</span>
+              <span class="badge text-bg-warning">Cook: 1 hr 20 min</span>
+              <span class="badge text-bg-warning">Serves: 6-8</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>3 large aubergines (about 1 kg), sliced 1 cm thick</li>
+              <li>600 g minced lamb</li>
+              <li>1 large onion, finely chopped</li>
+              <li>3 garlic cloves, minced</li>
+              <li>400 g tin chopped tomatoes</li>
+              <li>2 tbsp tomato paste</li>
+              <li>1/2 cup red wine</li>
+              <li>1 tsp ground cinnamon</li>
+              <li>1 tsp dried oregano</li>
+              <li>1/2 cup olive oil</li>
+              <li>Béchamel: 80 g butter, 80 g flour, 1 litre warm milk, 3 egg yolks, 1/2 tsp nutmeg, 3/4 cup grated kefalotyri or Parmesan</li>
+              <li>Salt and pepper</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Salt the aubergines: Layer the slices in a colander, sprinkle with 2 tbsp salt and rest 30 minutes. Rinse and pat very dry. This removes bitterness and stops them soaking up too much oil.</li>
+              <li>Roast: Heat the oven to 220°C. Brush the slices with olive oil on both sides, spread over two trays and roast 25 minutes, turning once, until golden brown and soft.</li>
+              <li>Start the meat sauce: Cook the onion in 2 tbsp oil for 6 minutes until soft, add the garlic for 1 minute, then the lamb for 8 minutes, breaking it up, until browned. Drain excess fat.</li>
+              <li>Simmer: Stir in the tomato paste, then the wine and boil 3 minutes. Add the tomatoes, cinnamon, oregano and 1 tsp salt. Simmer on low for 25 minutes until thick with very little liquid.</li>
+              <li>Béchamel: Melt the butter, whisk in the flour and cook for 2 minutes without browning. Add the warm milk a little at a time, whisking, and simmer 8 minutes until it coats a spoon. Take off the heat, cool 5 minutes, then whisk in the yolks, nutmeg, salt and half the cheese.</li>
+              <li>Assemble: Heat the oven to 180°C. In a 23 x 33 cm dish, layer half the aubergine, all the meat sauce, then the remaining aubergine.</li>
+              <li>Top: Pour over the béchamel, level it and sprinkle with the remaining cheese.</li>
+              <li>Bake 40-45 minutes until deep golden with bubbling edges.</li>
+              <li>Rest the moussaka for 20 minutes before cutting so the layers set into clean squares.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-yogurt-with-honey-walnuts">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Yogurt with Honey &amp; Walnuts" src="images/yogurt-with-honey-walnuts.jpg" data-wiki="Greek yogurt">
+            <span class="name flex-grow-1 fw-semibold fs-5">Yogurt with Honey &amp; Walnuts</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A simple, traditional Greek sweet of thick yogurt, honey and nuts.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 5 min</span>
+              <span class="badge text-bg-warning">Cook: 0 min</span>
+              <span class="badge text-bg-warning">Serves: 2</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>300 g thick Greek yogurt</li>
+              <li>3 tbsp honey</li>
+              <li>1/4 cup chopped walnuts</li>
+              <li>Pinch of cinnamon</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Spoon yogurt into two bowls.</li>
+              <li>Drizzle with honey.</li>
+              <li>Top with walnuts and cinnamon.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-baklava">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Baklava" src="images/baklava.jpg" data-wiki="Baklava">
+            <span class="name flex-grow-1 fw-semibold fs-5">Baklava</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Layers of filo, nuts and honey syrup.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 30 min</span>
+              <span class="badge text-bg-warning">Cook: 50 min</span>
+              <span class="badge text-bg-warning">Serves: 12</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>300 g walnuts or pistachios, chopped</li>
+              <li>1 tsp cinnamon</li>
+              <li>250 g filo sheets</li>
+              <li>150 g melted butter</li>
+              <li>1 cup sugar</li>
+              <li>1 cup water</li>
+              <li>1/2 cup honey</li>
+              <li>1 tbsp lemon juice</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Mix nuts with cinnamon.</li>
+              <li>Layer 8 buttered filo sheets in a tray, add half the nuts; repeat, finishing with 8 sheets.</li>
+              <li>Cut into diamonds and bake at 170°C for 50 minutes.</li>
+              <li>Boil sugar, water, honey and lemon for 10 minutes; pour over hot baklava.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+
+    <section class="cuisine" id="sec-chinese">
+      <h2 class="text-danger border-bottom border-2 border-danger pb-2">🥟 Chinese Cuisine <span class="badge text-bg-secondary fs-6 align-middle">6 dishes</span></h2>
+      <h3 class="h5 text-secondary mt-4 mb-3">Main Course / Starters</h3>
+        <div class="card shadow-sm mb-3" id="card-vegetable-spring-rolls">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Vegetable Spring Rolls" src="images/vegetable-spring-rolls.jpg" data-wiki="Spring roll">
+            <span class="name flex-grow-1 fw-semibold fs-5">Vegetable Spring Rolls</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crispy golden rolls filled with seasoned vegetables.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 25 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>10 spring roll wrappers</li>
+              <li>2 cups shredded cabbage</li>
+              <li>1 carrot, julienned</li>
+              <li>3 spring onions</li>
+              <li>1 tbsp soy sauce</li>
+              <li>1 tsp ginger, grated</li>
+              <li>1 tsp pepper</li>
+              <li>Oil for frying</li>
+              <li>Flour paste for sealing</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Stir-fry vegetables and ginger 3 minutes; add soy sauce and pepper, then cool.</li>
+              <li>Place 2 tbsp filling on a wrapper and roll tightly, sealing with flour paste.</li>
+              <li>Fry in medium-hot oil 3-4 minutes until golden.</li>
+              <li>Drain and serve with chilli sauce.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-sweet-and-sour-chicken">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Sweet and Sour Chicken" src="images/sweet-and-sour-chicken.jpg" data-wiki="Sweet and sour">
+            <span class="name flex-grow-1 fw-semibold fs-5">Sweet and Sour Chicken</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crispy chicken in a bright, tangy sauce.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 20 min</span>
+              <span class="badge text-bg-warning">Cook: 20 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>500 g chicken, cubed</li>
+              <li>1/2 cup cornflour</li>
+              <li>1 egg</li>
+              <li>1 pepper, chunks</li>
+              <li>1/2 cup pineapple</li>
+              <li>1/3 cup ketchup</li>
+              <li>3 tbsp sugar</li>
+              <li>3 tbsp vinegar</li>
+              <li>1 tbsp soy sauce</li>
+              <li>Oil for frying</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Coat chicken in egg then cornflour and fry until crisp.</li>
+              <li>Simmer ketchup, sugar, vinegar and soy with 1/4 cup water for 3 minutes.</li>
+              <li>Stir-fry pepper and pineapple 2 minutes.</li>
+              <li>Toss chicken in sauce and serve.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-vegetable-hakka-noodles">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Vegetable Hakka Noodles" src="images/vegetable-hakka-noodles.jpg" data-wiki="Hakka noodles">
+            <span class="name flex-grow-1 fw-semibold fs-5">Vegetable Hakka Noodles</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Indo-Chinese stir-fried noodles with crunchy vegetables.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min</span>
+              <span class="badge text-bg-warning">Cook: 10 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>200 g noodles</li>
+              <li>1 cup cabbage, shredded</li>
+              <li>1 carrot, julienned</li>
+              <li>1 pepper, sliced</li>
+              <li>3 garlic cloves</li>
+              <li>2 tbsp soy sauce</li>
+              <li>1 tbsp vinegar</li>
+              <li>1 tsp pepper</li>
+              <li>2 tbsp oil</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Boil noodles al dente, toss with a little oil.</li>
+              <li>Stir-fry garlic on high heat; add vegetables for 2 minutes.</li>
+              <li>Add noodles, soy, vinegar and pepper; toss 2 minutes.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-kung-pao-chicken">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Kung Pao Chicken" src="images/kung-pao-chicken.jpg" data-wiki="Kung Pao chicken">
+            <span class="name flex-grow-1 fw-semibold fs-5">Kung Pao Chicken</span>
+            <span class="badge rounded-pill text-bg-danger">🔴 Non-Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Sichuan stir-fry of tender chicken, crunchy peanuts and chillies with a sweet, sour and numbing sauce.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 25 min</span>
+              <span class="badge text-bg-warning">Cook: 10 min</span>
+              <span class="badge text-bg-warning">Serves: 3</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>500 g boneless chicken thighs, cut into 2 cm cubes</li>
+              <li>Marinade: 1 tbsp soy sauce, 1 tbsp Shaoxing wine, 1 tsp cornflour, 1/2 tsp salt</li>
+              <li>Sauce: 2 tbsp soy sauce, 1 tbsp Chinkiang black vinegar, 1 tbsp sugar, 1 tsp cornflour, 1 tbsp water, 1 tsp sesame oil</li>
+              <li>8-10 dried red chillies, halved, seeds shaken out</li>
+              <li>1 tsp Sichuan peppercorns</li>
+              <li>3 garlic cloves, sliced</li>
+              <li>2 cm ginger, sliced</li>
+              <li>4 spring onions, white parts cut into 2 cm pieces</li>
+              <li>1/2 cup roasted peanuts</li>
+              <li>3 tbsp oil</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Marinate: Mix the chicken with the marinade ingredients and leave for 20 minutes.</li>
+              <li>Mix the sauce: Stir all the sauce ingredients in a small bowl until the sugar and cornflour dissolve.</li>
+              <li>Sear the chicken: Heat a wok on high for 1 minute until lightly smoking. Add 2 tbsp oil, then spread the chicken in one layer and leave undisturbed for 1 minute to brown. Stir-fry 2 minutes until nearly cooked through, then remove.</li>
+              <li>Flavour the oil: Lower the heat to medium and add 1 tbsp oil, the Sichuan peppercorns and chillies. Stir about 30 seconds until the chillies darken slightly. Do not let them burn.</li>
+              <li>Aromatics: Add the garlic, ginger and spring onion whites and stir 20 seconds until fragrant.</li>
+              <li>Combine: Return the chicken to the wok. Stir the sauce again, pour it in and toss on high heat for 1 minute until the sauce turns glossy and clings to the chicken.</li>
+              <li>Finish: Fold in the peanuts in the last 10 seconds so they stay crunchy. Serve immediately with steamed rice.</li>
+            </ol>
+          </div>
+        </div>
+      <h3 class="h5 text-secondary mt-4 mb-3">Desserts / Sweets</h3>
+        <div class="card shadow-sm mb-3" id="card-mango-pudding">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Mango Pudding" src="images/mango-pudding.jpg" data-wiki="Mango pudding">
+            <span class="name flex-grow-1 fw-semibold fs-5">Mango Pudding</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>A smooth, chilled mango dessert, popular in Hong Kong.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 15 min + 4 hr chilling</span>
+              <span class="badge text-bg-warning">Cook: 5 min</span>
+              <span class="badge text-bg-warning">Serves: 4</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>2 ripe mangoes, pureed</li>
+              <li>1 cup water</li>
+              <li>2 tsp gelatin powder</li>
+              <li>1/4 cup sugar</li>
+              <li>1/2 cup evaporated milk</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Sprinkle gelatin over 1/4 cup cold water and let it bloom.</li>
+              <li>Heat remaining water with sugar until dissolved, then stir in gelatin.</li>
+              <li>Mix in mango puree and evaporated milk.</li>
+              <li>Pour into cups and chill at least 4 hours.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="card shadow-sm mb-3" id="card-sesame-balls-jian-dui">
+          <div class="head d-flex align-items-center gap-3 p-2">
+            <img alt="Sesame Balls (Jian Dui)" src="images/sesame-balls-jian-dui.jpg" data-wiki="Jian dui">
+            <span class="name flex-grow-1 fw-semibold fs-5">Sesame Balls (Jian Dui)</span>
+            <span class="badge rounded-pill text-bg-success">🟢 Veg</span>
+          </div>
+          <div class="details px-4 pb-3 border-top">
+            <p>Crispy glutinous rice balls with a sweet red bean centre.</p>
+            <div class="d-flex flex-wrap gap-2 my-3">
+              <span class="badge text-bg-warning">Prep: 30 min</span>
+              <span class="badge text-bg-warning">Cook: 15 min</span>
+              <span class="badge text-bg-warning">Serves: 10 balls</span>
+            </div>
+            <h4 class="h6 text-danger mt-3">Ingredients</h4>
+            <ul>
+              <li>1 1/2 cups glutinous rice flour</li>
+              <li>1/4 cup sugar</li>
+              <li>2/3 cup hot water</li>
+              <li>1/2 cup red bean paste</li>
+              <li>1/2 cup sesame seeds</li>
+              <li>Oil for frying</li>
+            </ul>
+            <h4 class="h6 text-danger mt-3">Method</h4>
+            <ol>
+              <li>Mix flour, sugar and hot water into a smooth dough.</li>
+              <li>Wrap a spoon of bean paste in 10 balls of dough.</li>
+              <li>Roll in water, then sesame seeds.</li>
+              <li>Fry in oil at 150°C, pressing gently, for 8-10 minutes until golden.</li>
+            </ol>
+          </div>
+        </div>
+    </section>
+  </main>
+
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="brand">Recipe<span>Guide</span></div>
+      <p class="mb-3">Cook something delicious today.</p>
+      <div class="mb-3">
+        <a href="simple.html">Home</a><a href="#top">Recipes</a><a href="#app">Categories</a><a href="simple.html#about">About Us</a>
+      </div>
+      <p class="fst-italic mb-0">"Good food brings people together."</p>
+      <hr>
+      <small>&copy; 2025 RecipeGuide. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="recipe.js"></script>
+</body>
+</html>

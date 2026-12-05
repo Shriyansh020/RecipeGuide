@@ -1,0 +1,129 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+}
+body{
+    background-color: #F6F3EB;
+    font-family: sans-serif;
+    line-height: 1.6;
+}
+.split-section h2 {
+    margin-bottom: 16px;
+    font-size: 2rem;
+}
+.split-section p{
+    margin-bottom: 14px;
+}
+
+hr{
+    border: none;
+    border-top: 1px solid #d8d5cc;
+    margin: 0 80px;    
+
+}
+
+
+
+#h2{
+    display: inline;
+}
+
+.guide{
+    display: inline;
+    color:#FAC34B;
+  
+}
+
+.nav-link{
+  display: flex;
+   gap: 30px;
+
+  align-items: center;
+    }
+nav{
+    background-color: #12291F;
+    color:#F6F3EB;
+    padding-bottom:25px;
+    align-items: center;
+    padding: 20px 60px;
+    padding-top:20px;
+    display: flex;
+    justify-content: space-between;
+}
+
+a{
+    text-decoration: none;
+    color: #F6F3EB;
+}
+
+#about {
+
+    background-image: url("hero-food.png");
+    
+    background-size: cover;
+    background-position: center;
+    color: white;
+    min-height: 300px;
+    padding: 80px 60px;
+}
+
+#hero{
+    font-size: xxx-large;
+   
+}
+#hero1{
+    color: #FAC34B;
+}
+.section-img{
+     
+    height: 250px;
+    border-radius: 12px;
+    
+}
+#our-story{
+    display: block;
+}
+
+.split-section{
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 60px 80px;
+    justify-content: space-between;
+}
+footer {
+  background-color: #12291F;
+  color: #F6F3EB;
+  padding: 40px 60px 20px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 30px;
+}
+
+.guide {
+  color: #FAC34B;
+}
+
+.tagline {
+  font-size: 0.9rem;
+  color: #b7c4be;
+  margin-top: 6px;
+}
+
+.footer-quote {
+  font-style: italic;
+  text-align: right;
+  max-width: 220px;
+}
+
+.footer-bottom {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #93a39c;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
